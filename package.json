@@ -10,30 +10,41 @@
   "author": "@terrahop",
   "type": "module",
   "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
     "./lint": "./lint.js",
     "./fmt": "./fmt.js"
   },
-  "scripts": {},
+  "scripts": {
+    "pack": "pnpm pack"
+  },
   "dependencies": {
-    "@e18e/eslint-plugin": "^0.5.0",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "eslint-plugin-better-tailwindcss": "^4.5.0",
+    "@cloudflare/oxlint-config": "^0.3.0",
+    "@e18e/eslint-plugin": "0.8.1",
+    "@stylistic/eslint-plugin": "6.1.0",
+    "eslint-plugin-better-tailwindcss": "4.12.0",
     "eslint-plugin-compat": "7.0.2",
     "eslint-plugin-format": "2.0.1",
-    "eslint-plugin-perfectionist": "^5.9.0",
-    "eslint-plugin-regexp": "^3.1.0",
-    "eslint-plugin-security": "4.0.0",
-    "eslint-plugin-sonarjs": "4.0.3",
-    "oxfmt": "^0.51.0",
-    "oxlint": "^1.66.0",
-    "oxlint-tsgolint": "0.23.0",
-    "typescript": "^6.0.2"
+    "eslint-plugin-perfectionist": "5.14.0",
+    "eslint-plugin-regexp": "3.3.3",
+    "eslint-plugin-security": "4.2.1",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "oxfmt": "0.83.0",
+    "typescript": "7.0.2"
+  },
+  "devDependencies": {
+    "oxlint": "1.98.0",
+    "prettier-plugin-svelte": "4.2.0",
+    "tsrs": "7.1.0-rc.5",
+    "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "oxfmt": ">=0.51.0",
-    "oxlint": ">=1.66.0",
-    "oxlint-tsgolint": ">=0.18.1",
-    "typescript": ">=6.0.2"
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "tsrs": "7.1.0-rc.5",
+    "typescript": "7.0.2"
   },
   "browserslist": [
     "defaults and fully supports es6-module"
@@ -41,8 +52,5 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "packageManager": "pnpm@11.1.2",
-  "devDependencies": {
-    "prettier-plugin-svelte": "4.0.1"
-  }
+  "packageManager": "pnpm@11.1.2"
 }

@@ -1,8 +1,8 @@
 import { defineConfig } from 'oxfmt'
 
-// oxlint-disable-next-line sort-keys, import/no-default-export
-export default defineConfig({
+export const fmt = defineConfig({
   arrowParens: 'always',
+  bracketSameLine: true,
   bracketSpacing: true,
   endOfLine: 'lf',
   htmlWhitespaceSensitivity: 'css',
@@ -12,7 +12,6 @@ export default defineConfig({
   quoteProps: 'as-needed',
   semi: false,
   singleQuote: true,
-  bracketSameLine: true,
   sortImports: {
     groups: [
       'type',
@@ -22,7 +21,7 @@ export default defineConfig({
       ['internal', 'parent', 'sibling', 'index'],
       'style',
     ],
-    internalPattern: ["~/", "@/", "$lib"],
+    internalPattern: ['~/', '@/', '$lib', '#lib'],
     newlinesBetween: false,
     order: 'asc',
     partitionByComment: true,

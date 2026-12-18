@@ -7,8 +7,8 @@
     "removeComments": true,
     "sourceMap": true,
     "skipLibCheck": true,
-		"rewriteRelativeImportExtensions": true,
-		"forceConsistentCasingInFileNames": true,
+    "rewriteRelativeImportExtensions": true,
+    "forceConsistentCasingInFileNames": true,
     // "noEmit": true,
     /* Additional Checks */
     "strict": true,
@@ -20,7 +20,7 @@
     "moduleResolution": "bundler",
     "useDefineForClassFields": true,
     "esModuleInterop": true,
-    "verbatimModuleSyntax": true,
+    "verbatimModuleSyntax": true
   },
-  "include": ["**/*.js", "**/*.ts", "**/*.svelte"]
+  "include": ["**/*.js", "**/*.ts"]
 }

@@ -1,5 +1,3 @@
 import type { OxlintConfig } from 'oxlint'
 
-declare let oxlintConfig: OxlintConfig
-
-export default oxlintConfig
+export declare const lint: OxlintConfig
