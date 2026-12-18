@@ -5,6 +5,6 @@ export default defineConfig({
   fmt,
   lint,
   staged: {
-    '*': 'vp check',
+    '*.{ts,js}': 'vp check',
   },
 })
