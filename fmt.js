@@ -2,7 +2,7 @@ import { defineConfig } from 'oxfmt'
 
 export const fmt = defineConfig({
   arrowParens: 'always',
-  bracketSameLine: true,
+  bracketSameLine: false,
   bracketSpacing: true,
   endOfLine: 'lf',
   htmlWhitespaceSensitivity: 'css',
