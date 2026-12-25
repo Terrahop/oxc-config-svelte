@@ -4,9 +4,14 @@ import pluginCompat from 'eslint-plugin-compat'
 import pluginRegexp from 'eslint-plugin-regexp'
 import pluginSecurity from 'eslint-plugin-security'
 import pluginSonarJs from 'eslint-plugin-sonarjs'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'oxlint'
 
+// Resolve plugins from this package, so consuming projects don't need to install or hoist them
+const resolvePlugin = (specifier) => fileURLToPath(import.meta.resolve(specifier))
+
 export const lint = defineConfig({
+  ignorePatterns: ['**/node_modules/**'],
   options: {
     denyWarnings: false,
     reportUnusedDisableDirectives: 'error',
@@ -33,12 +38,12 @@ export const lint = defineConfig({
   },
   plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'jsdoc', 'node', 'promise'],
   jsPlugins: [
-    '@e18e/eslint-plugin',
-    'eslint-plugin-regexp',
-    'eslint-plugin-sonarjs',
-    '@stylistic/eslint-plugin',
-    'eslint-plugin-security',
-    'eslint-plugin-compat',
+    { name: 'e18e', specifier: resolvePlugin('@e18e/eslint-plugin') },
+    { name: 'regexp', specifier: resolvePlugin('eslint-plugin-regexp') },
+    { name: 'sonarjs', specifier: resolvePlugin('eslint-plugin-sonarjs') },
+    { name: '@stylistic', specifier: resolvePlugin('@stylistic/eslint-plugin') },
+    { name: 'security', specifier: resolvePlugin('eslint-plugin-security') },
+    { name: 'compat', specifier: resolvePlugin('eslint-plugin-compat') },
   ],
   extends: [],
   rules: {
